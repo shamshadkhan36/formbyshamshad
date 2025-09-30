@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Visit & Valuation Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+        h1 { text-align: center; color: #333; }
+        .group-title { 
+            font-size: 1.2em; 
+            font-weight: bold; 
+            color: #555; 
+            margin-top: 30px; 
+            padding-bottom: 5px; 
+            border-bottom: 2px solid #ccc;
+        } /* New style for a simple title replacing H2 */
+        .form-group { margin-bottom: 15px; padding: 10px; border: 1px solid #eee; border-radius: 4px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="date"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .radio-group, .checkbox-group { margin-top: 5px; }
+        .radio-group label, .checkbox-group label { font-weight: normal; display: inline-block; margin-right: 15px; }
+        .input-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+        .input-sub-group { border: 1px dashed #ddd; padding: 10px; border-radius: 4px; }
+        .measurement-table table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .measurement-table th, .measurement-table td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        .measurement-table input[type="number"] { width: 100%; padding: 5px; border: none; box-sizing: border-box; text-align: right; }
+        .button-submit { display: block; width: 50%; margin: 20px auto 0; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; }
+        .button-submit:hover { background-color: #0056b3; }
+    </style>
+    </head>
+<body>
+    <div class="container" id="pdf-content">
+        <h1>Property Visit & Valuation Form</h1>
+        <form onsubmit="generatePDF(event);"> 
+            <p>**Other Bank Visit Form**</p>
+
+            <div class="group-title">Visit & Case Details</div>
+            <div class="input-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                <div class="form-group">
+                    <label for="case_no">Case No.</label>
+                    <input type="text" id="case_no" name="case_no">
+                </div>
+                <div class="form-group">
+                    <label for="visit_date">Visit Date</label>
+                    <input type="date" id="visit_date" name="visit_date">
+                </div>
+                <div class="form-group">
+                    <label for="given_by">Given By</label>
+                    <input type="text" id="given_by" name="given_by">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="bank_name">1. Bank Name & Branch</label>
+                <input type="text" id="bank_name" name="bank_name">
+            </div>
+            <div class="input-grid" style="grid-template-columns: 2fr 1fr;">
+                <div class="form-group">
+                    <label for="applicant_name">2. Applicant Name</label>
+                    <input type="text" id="applicant_name" name="applicant_name">
+                </div>
+                <div class="form-group">
+                    <label for="contact_no">2. Contact No.</label>
+                    <input type="text" id="contact_no" name="contact_no">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="seller_name">3. Name of the Seller</label>
+                <input type="text" id="seller_name" name="seller_name">
+            </div>
+
+            <div class="group-title">Property Identification & Location</div>
+            <div class="form-group">
+                <label for="property_address">4. Property Address</label>
+                <textarea id="property_address" name="property_address" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="nearest_station">5. Nearest Station & Distance/ Proximity</label>
+                <input type="text" id="nearest_station" name="nearest_station">
+            </div>
+
+            <div class="input-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="form-group">
+                    <label for="landmark">8. Landmark</label>
+                    <input type="text" id="landmark" name="landmark">
+                </div>
+                <div class="form-group">
+                    <label for="nearest_bus_stop">8. Nearest Bus Stop</label>
+                    <input type="text" id="nearest_bus_stop" name="nearest_bus_stop">
+                </div>
+            </div>
+
+            <div class="input-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="form-group">
+                    <label for="plot_cts_no">9. S. No./Plot No. / CTS No.</label>
+                    <input type="text" id="plot_cts_no" name="plot_cts_no">
+                </div>
+                <div class="form-group">
+                    <label for="village_name">9. Village Name</label>
+                    <input type="text" id="village_name" name="village_name">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>10. Bounded by (Boundaries)</label>
+                <div class="input-grid">
+                    <div class="input-sub-group">
+                        <label for="boundary_east">East</label>
+                        <input type="text" id="boundary_east" name="boundary_east">
+                    </div>
+                    <div class="input-sub-group">
+                        <label for="boundary_west">West</label>
+                        <input type="text" id="boundary_west" name="boundary_west">
+                    </div>
+                    <div class="input-sub-group">
+                        <label for="boundary_north">North</label>
+                        <input type="text" id="boundary_north" name="boundary_north">
+                    </div>
+                    <div class="input-sub-group">
+                        <label for="boundary_south">South</label>
+                        <input type="text" id="boundary_south" name="boundary_south">
+                    </div>
+                </div>
+            </div>
+
+            <div class="group-title">Classification & Flat Boundaries</div>
+            <div class="form-group">
+                <label>11. Flat Boundaries</label>
+                <div class="input-grid">
+                    <div class="input-sub-group">
+                        <label for="flat_boundary_east">East</label>
+                        <input type="text" id="flat_boundary_east" name="flat_boundary_east">
+                    </div>
+                    <div class="input-sub-group">
+                        <label for="flat_boundary_west">West</label>
+                        <input type="text" id="flat_boundary_west" name="flat_boundary_west">
+                    </div>
+                    <div class="input-sub-group">
+                        <label for="flat_boundary_north">North</label>
+                        <input type="text" id="flat_boundary_north" name="flat_boundary_north">
+                    </div>
+                    <div class="input-sub-group">
+                        <label for="flat_boundary_south">South</label>
+                        <input type="text" id="flat_boundary_south" name="flat_boundary_south">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>12. Type of Land</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="land_type_main" value="N.A."> N.A.</label>
+                    <label><input type="radio" name="land_type_main" value="Agri."> Agri.</label>
+                    <label><input type="radio" name="land_type_main" value="Gaothan"> Gaothan</label>
+                    <label><input type="radio" name="land_type_main" value="Ind N.A."> Ind N.A.</label>
+                </div>
+                <label style="margin-top: 10px;">(Solid / Rocky / Marsh / Reclaimed / Water-Logged)</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="land_type_sub" value="Solid"> Solid</label>
+                    <label><input type="radio" name="land_type_sub" value="Rocky"> Rocky</label>
+                    <label><input type="radio" name="land_type_sub" value="Marsh"> Marsh</label>
+                    <label><input type="radio" name="land_type_sub" value="Reclaimed"> Reclaimed</label>
+                    <label><input type="radio" name="land_type_sub" value="Water-Logged"> Water-Logged</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>13. Type of locality / Classification</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="locality_type" value="Residential"> Residential</label>
+                    <label><input type="radio" name="locality_type" value="Resi. Cum Comm."> Resi. Cum Comm.</label>
+                    <label><input type="radio" name="locality_type" value="Comm."> Comm.</label>
+                    <label><input type="radio" name="locality_type" value="Indus."> Indus.</label>
+                    <label><input type="radio" name="locality_type" value="Agri."> Agri.</label>
+                </div>
+                <div class="radio-group" style="margin-top: 5px;">
+                    <label><input type="radio" name="urban_type" value="Urban"> Urban</label>
+                    <label><input type="radio" name="urban_type" value="Semi Urban"> Semi Urban</label>
+                    <label><input type="radio" name="urban_type" value="Rural"> Rural</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>14. Type of Property</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="property_main_type" value="Flat"> Flat</label>
+                    <label><input type="radio" name="property_main_type" value="Shop"> Shop</label>
+                    <label><input type="radio" name="property_main_type" value="Gala"> Gala</label>
+                    <label><input type="radio" name="property_main_type" value="Office"> Office</label>
+                    <label><input type="radio" name="property_main_type" value="Land"> Land</label>
+                    <label><input type="radio" name="property_main_type" value="Bldg."> Bldg.</label>
+                    <label><input type="radio" name="property_main_type" value="House"> House</label>
+                    <label><input type="radio" name="property_main_type" value="Bungalow"> Bungalow</label>
+                    <label><input type="radio" name="property_main_type" value="P&M"> P&M</label>
+                </div>
+            </div>
+
+            <div class="group-title">Flat Details & Interiors</div>
+            <div class="form-group">
+                <label>15. Flat Details (Number of Units)</label>
+                <div class="input-grid" style="grid-template-columns: repeat(6, 1fr);">
+                    <div><label for="kitchen_count">Kitchen</label><input type="number" id="kitchen_count" name="kitchen_count" min="0"></div>
+                    <div><label for="bedroom_count">Bedroom</label><input type="number" id="bedroom_count" name="bedroom_count" min="0"></div>
+                    <div><label for="hall_count">Hall</label><input type="number" id="hall_count" name="hall_count" min="0"></div>
+                    <div><label for="dinning_count">Dinning</label><input type="number" id="dinning_count" name="dinning_count" min="0"></div>
+                    <div><label for="bath_count">Bath</label><input type="number" id="bath_count" name="bath_count" min="0"></div>
+                    <div><label for="wc_count">WC</label><input type="number" id="wc_count" name="wc_count" min="0"></div>
+                    <div><label for="att_wc_bath_count">Attached WC & Bath</label><input type="number" id="att_wc_bath_count" name="att_wc_bath_count" min="0"></div>
+                    <div><label for="balcony_count">Balcony</label><input type="number" id="balcony_count" name="balcony_count" min="0"></div>
+                    <div><label for="fb_count">F/B</label><input type="number" id="fb_count" name="fb_count" min="0"></div>
+                    <div><label for="db_count">D/B</label><input type="number" id="db_count" name="db_count" min="0"></div>
+                    <div><label for="terrace_count">Terrace</label><input type="number" id="terrace_count" name="terrace_count" min="0"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>16. Interiors - Flooring</label>
+                <select name="flooring">
+                    <option value="">Select Flooring</option>
+                    <option value="Kotah">Kotah</option>
+                    <option value="Mosaic">Mosaic</option>
+                    <option value="Spartek">Spartek</option>
+                    <option value="Ceramic">Ceramic</option>
+                    <option value="Vitrified">Vitrified</option>
+                    <option value="Marble">Marble</option>
+                    <option value="Marbonite">Marbonite</option>
+                    <option value="Italian">Italian</option>
+                    <option value="Granite">Granite</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>16. Interiors - Kitchen</label>
+                <select name="kitchen_finish">
+                    <option value="">Select Kitchen Finish</option>
+                    <option value="U/L-Shaped">U/L-Shaped</option>
+                    <option value="Granite">Granite</option>
+                    <option value="Green Marble">Green Marble</option>
+                    <option value="White marble">White marble</option>
+                    <option value="Modular Kitchen">Modular Kitchen</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>16. Interiors - Windows</label>
+                <select name="windows">
+                    <option value="">Select Window Type</option>
+                    <option value="A.S. Windows">A.S. Windows</option>
+                    <option value="P.C.A.S.W.">P.C.A.S.W.</option>
+                    <option value="Wooden Hinged">Wooden Hinged</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>16. Interiors - Doors</label>
+                <select name="doors">
+                    <option value="">Select Door Type</option>
+                    <option value="Plywood">Plywood</option>
+                    <option value="Wooden">Wooden</option>
+                    <option value="Bakelite">Bakelite</option>
+                    <option value="Teakwood">Teakwood</option>
+                    <option value="Glass">Glass</option>
+                    <option value="M.S. Rolling Shutter">M.S. Rolling Shutter</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>16. W. C.</label>
+                <select name="wc_type">
+                    <option value="">Select WC Type</option>
+                    <option value="Indian">Indian</option>
+                    <option value="European">European</option>
+                    <option value="Anglo Indian">Anglo Indian</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>16. Bath</label>
+                <select name="bath_finish">
+                    <option value="">Select Bath Finish</option>
+                    <option value="Spartek">Spartek</option>
+                    <option value="Vitrified">Vitrified</option>
+                    <option value="Kotah">Kotah</option>
+                    <option value="Ceramic">Ceramic</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>16. POP</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="pop_present" value="Yes"> Yes</label>
+                    <label><input type="radio" name="pop_present" value="No"> No</label>
+                </div>
+                <label style="margin-top: 10px;">(Acrylic / Distemper / Cement / Whitewash)</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="pop_finish" value="Acrylic"> Acrylic</label>
+                    <label><input type="radio" name="pop_finish" value="Distemper"> Distemper</label>
+                    <label><input type="radio" name="pop_finish" value="Cement"> Cement</label>
+                    <label><input type="radio" name="pop_finish" value="Whitewash"> Whitewash</label>
+                </div>
+            </div>
+
+            <div class="group-title">Occupation, Structure & Society Details</div>
+            <div class="form-group">
+                <label>7. Presently Occupied</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="occupied_status" value="Owner" id="occupied_owner"> Owner</label>
+                    <label><input type="radio" name="occupied_status" value="Seller"> Seller</label>
+                    <label><input type="radio" name="occupied_status" value="Vacant"> Vacant</label>
+                    <label><input type="radio" name="occupied_status" value="Tenant" id="occupied_tenant"> Tenant</label>
+                </div>
+
+                <div id="tenant_details" style="display:none; margin-top:10px; padding:10px; border: 1px solid #ccc;">
+                    <div class="input-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                        <div class="form-group">
+                            <label for="tenant_name">Tenant Name</label>
+                            <input type="text" id="tenant_name" name="tenant_name">
+                        </div>
+                        <div class="form-group">
+                            <label for="occupied_since">Occupied Since</label>
+                            <input type="date" id="occupied_since" name="occupied_since">
+                        </div>
+                        <div class="form-group">
+                            <label for="approx_rent">Approx Rent</label>
+                            <input type="number" id="approx_rent" name="approx_rent" min="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script>
+                // Simple script to toggle tenant details visibility
+                document.querySelectorAll('input[name="occupied_status"]').forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        document.getElementById('tenant_details').style.display = (this.value === 'Tenant' ? 'block' : 'none');
+                    });
+                });
+            </script>
+
+
+            <div class="form-group">
+                <label>17. Type of Structure</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="structure_type" value="RCC + Brickwall"> RCC + Brickwall</label>
+                    <label><input type="checkbox" name="structure_type" value="Blockwall"> Blockwall</label>
+                    <label><input type="checkbox" name="structure_type" value="Load Bearing"> Load Bearing</label>
+                    <label><input type="checkbox" name="structure_type" value="MS sheet"> MS sheet</label>
+                    <label><input type="checkbox" name="structure_type" value="AC Sheet roofing"> AC Sheet roofing</label>
+                    <label><input type="checkbox" name="structure_type" value="Mangalore Tiles"> Mangalore Tiles</label>
+                </div>
+            </div>
+
+            <div class="input-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                <div class="form-group">
+                    <label for="no_of_floors">18. No. of Floors</label>
+                    <input type="number" id="no_of_floors" name="no_of_floors" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="flats_per_floor">18. No. of flats per floor</label>
+                    <input type="number" id="flats_per_floor" name="flats_per_floor" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="no_of_lift">19. No. of Lift in Bldg.</label>
+                    <input type="number" id="no_of_lift" name="no_of_lift" min="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>20. Construction</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="construction_status" value="Complete" id="const_complete"> Complete</label>
+                    <label><input type="radio" name="construction_status" value="Under Construction" id="const_uc"> Under Construction</label>
+                </div>
+                <div id="uc_details" style="margin-top:10px; padding:10px; border: 1px solid #ccc; display:none;">
+                    <label for="percent_completed">% completed</label>
+                    <input type="number" id="percent_completed" name="percent_completed" min="0" max="100">
+                </div>
+            </div>
+            <script>
+                document.querySelectorAll('input[name="construction_status"]').forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        document.getElementById('uc_details').style.display = (this.value === 'Under Construction' ? 'block' : 'none');
+                    });
+                });
+            </script>
+
+            <div class="form-group">
+                <label>21, 22. Present Condition Details</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="cond_details" value="Floors No."> Floors No.</label>
+                    <label><input type="checkbox" name="cond_details" value="Slab Work upto"> Slab Work upto</label>
+                    <label><input type="checkbox" name="cond_details" value="Brickworks upto"> Brickworks upto</label>
+                    <label><input type="checkbox" name="cond_details" value="Flooring"> Flooring</label>
+                    <label><input type="checkbox" name="cond_details" value="Plaster"> Plaster</label>
+                    <label><input type="checkbox" name="cond_details" value="Painting"> Painting</label>
+                    <label><input type="checkbox" name="cond_details" value="Plumbing"> Plumbing</label>
+                    <label><input type="checkbox" name="cond_details" value="Electrical works"> Electrical works</label>
+                    <label><input type="checkbox" name="cond_details" value="Windows"> Windows</label>
+                </div>
+                <textarea name="cond_details_notes" rows="2" placeholder="Notes on specific condition details (e.g., Slab Work upto - 5th Floor)"></textarea>
+            </div>
+
+            <div class="input-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="form-group">
+                    <label for="age_of_property">23. Age of Property (Approx. Years)</label>
+                    <input type="number" id="age_of_property" name="age_of_property" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="residual_life">23. Residual Life (Approx. Years)</label>
+                    <input type="number" id="residual_life" name="residual_life" min="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="society_name">25. Name of the Society</label>
+                <input type="text" id="society_name" name="society_name">
+            </div>
+            <div class="form-group">
+                <label for="society_reg_no">26. Society Regn. No.</label>
+                <input type="text" id="society_reg_no" name="society_reg_no">
+            </div>
+
+            <div class="form-group">
+                <label>27. Maintenance of Bldg.</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="bldg_maintenance" value="Good"> Good</label>
+                    <label><input type="radio" name="bldg_maintenance" value="Average"> Average</label>
+                    <label><input type="radio" name="bldg_maintenance" value="Poor"> Poor</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>24. Paving Around Bldg.</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="paving_type" value="Cement Concrete"> Cement Concrete</label>
+                    <label><input type="checkbox" name="paving_type" value="Chequered Tiles"> Chequered Tiles</label>
+                    <label><input type="checkbox" name="paving_type" value="Paver Blocks"> Paver Blocks</label>
+                    <label><input type="checkbox" name="paving_type" value="Tar Road"> Tar Road</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>25. Car Parking</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="car_parking" value="Open Space"> Open Space</label>
+                    <label><input type="checkbox" name="car_parking" value="Stilt"> Stilt</label>
+                    <label><input type="checkbox" name="car_parking" value="Part Stilt"> Part Stilt</label>
+                    <label><input type="checkbox" name="car_parking" value="Basement"> Basement</label>
+                    <label><input type="checkbox" name="car_parking" value="Podium"> Podium</label>
+                    <label><input type="checkbox" name="car_parking" value="Stack"> Stack</label>
+                </div>
+            </div>
+
+            <div class="group-title">Boundaries, Measurements, and Amenities</div>
+            <div class="form-group">
+                <label>28. Separated Compound</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="compound_present" value="Yes" id="compound_yes"> Yes</label>
+                    <label><input type="radio" name="compound_present" value="No" id="compound_no"> No</label>
+                </div>
+                <label style="margin-top: 10px;">(Brick wall Compound / Barbwire / Stone Wall)</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="compound_type" value="Brick wall Compound"> Brick wall Compound</label>
+                    <label><input type="checkbox" name="compound_type" value="Barbwire"> Barbwire</label>
+                    <label><input type="checkbox" name="compound_type" value="Stone Wall"> Stone Wall</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>29. Water Availability</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="water_avail" value="Municipal"> Municipal</label>
+                    <label><input type="checkbox" name="water_avail" value="Bore-well"> Bore-well</label>
+                    <label><input type="checkbox" name="water_avail" value="Well Water"> Well Water</label>
+                    <label><input type="checkbox" name="water_avail" value="Grampanchayat"> Grampanchayat</label>
+                    <label><input type="checkbox" name="water_avail" value="Rain"> Rain</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>42. Quality of Construction</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="construction_quality" value="Good"> Good</label>
+                    <label><input type="radio" name="construction_quality" value="Average"> Average</label>
+                    <label><input type="radio" name="construction_quality" value="Poor"> Poor</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>30. Agreement Area & 31. Measurements</label>
+                <div class="input-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                    <div><label for="agreement_carpet">Agreement Area (Carpet)</label><input type="number" id="agreement_carpet" name="agreement_carpet" min="0"></div>
+                    <div><label for="measurement_carpet">Measurement (Carpet)</label><input type="number" id="measurement_carpet" name="measurement_carpet" min="0"></div>
+                    <div><label for="agreement_builtin">Agreement Area (Built up)</label><input type="number" id="agreement_builtin" name="agreement_builtin" min="0"></div>
+                    <div><label for="measurement_bua">Measurement (BUA)</label><input type="number" id="measurement_bua" name="measurement_bua" min="0"></div>
+                    <div><label for="agreement_saleable">Agreement Area (Saleable)</label><input type="number" id="agreement_saleable" name="agreement_saleable" min="0"></div>
+                    <div><label for="measurement_saleable">Measurement (Saleable)</label><input type="number" id="measurement_saleable" name="measurement_saleable" min="0"></div>
+                </div>
+            </div>
+
+            <div class="input-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="form-group">
+                    <label for="balcony_mezzanine">32. Balcony/mezzanine Area</label>
+                    <input type="number" id="balcony_mezzanine" name="balcony_mezzanine" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="otla_terrace">33. Otla/Terrace Area</label>
+                    <input type="number" id="otla_terrace" name="otla_terrace" min="0">
+                </div>
+            </div>
+
+            <div class="group-title">Valuation and Approvals</div>
+            <div class="form-group">
+                <label>34. Current Fair Market Value</label>
+                <div class="input-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                    <div><label for="market_area">Area (sq ft)</label><input type="number" id="market_area" name="market_area" min="0" oninput="calculateMarketValue()"></div>
+                    <div><label for="market_rate">X Rate:</label><input type="number" id="market_rate" name="market_rate" min="0" oninput="calculateMarketValue()"></div>
+                    <div><label for="market_total">= Total (Rs.)</label><input type="number" id="market_total" name="market_total" readonly></div>
+                </div>
+            </div>
+            <script>
+                function calculateMarketValue() {
+                    const area = parseFloat(document.getElementById('market_area').value) || 0;
+                    const rate = parseFloat(document.getElementById('market_rate').value) || 0;
+                    document.getElementById('market_total').value = (area * rate).toFixed(2);
+                }
+            </script>
+            
+            <div class="input-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="form-group">
+                    <label for="insurance_value">35. Insurance Value (Rs.)</label>
+                    <input type="number" id="insurance_value" name="insurance_value" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="rent_value">35. Rent (Rs.)</label>
+                    <input type="number" id="rent_value" name="rent_value" min="0">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="loading_percent">35. (% Loading)</label>
+                <input type="number" id="loading_percent" name="loading_percent" min="0" max="100">
+            </div>
+
+            <div class="form-group">
+                <label>37. Valuation Method</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="valuation_method" value="CRM"> CRM</label>
+                    <label><input type="radio" name="valuation_method" value="Land & Bldg."> Land & Bldg.</label>
+                    <label><input type="radio" name="valuation_method" value="Market Rate"> Market Rate</label>
+                    <label><input type="radio" name="valuation_method" value="Construction Cost Only"> Construction Cost Only</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>38. Plan Approved By</label>
+                <select name="plan_approved_by">
+                    <option value="">Select Authority</option>
+                    <option value="MCGM">MCGM</option>
+                    <option value="MCGB">MCGB</option>
+                    <option value="MBMC">MBMC</option>
+                    <option value="PMC">PMC</option>
+                    <option value="VVCMC">VVCMC</option>
+                    <option value="COT">COT</option>
+                    <option value="DMC">DMC</option>
+                    <option value="Z.P.">Z.P.</option>
+                    <option value="Thane">Thane</option>
+                    <option value="Grampanchayat">Grampanchayat</option>
+                </select>
+            </div>
+
+            <div class="input-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="form-group">
+                    <label for="commencement_no_dt">39. Commencement No. & Dt.</label>
+                    <input type="text" id="commencement_no_dt" name="commencement_no_dt" placeholder="Number and Date">
+                </div>
+                <div class="form-group">
+                    <label for="occupancy_no_dt">40. Occupancy No. & Dt.</label>
+                    <input type="text" id="occupancy_no_dt" name="occupancy_no_dt" placeholder="Number and Date">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="remark">36. Remark</label>
+                <textarea id="remark" name="remark" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>41. Documents Seen</label>
+                <div class="checkbox-group" style="display: grid; grid-template-columns: repeat(3, 1fr);">
+                    <label><input type="checkbox" name="docs_seen" value="Agreement Copy"> Agreement Copy</label>
+                    <label><input type="checkbox" name="docs_seen" value="Seller's Agreement Copy"> Seller's Agreement Copy</label>
+                    <label><input type="checkbox" name="docs_seen" value="Tax Receipt"> Tax Receipt</label>
+                    <label><input type="checkbox" name="docs_seen" value="Maintenance Receipt"> Maintenance Receipt</label>
+                    <label><input type="checkbox" name="docs_seen" value="Electricity Bill"> Electricity Bill</label>
+                    <label><input type="checkbox" name="docs_seen" value="Share Certificate"> Share Certificate</label>
+                    <label><input type="checkbox" name="docs_seen" value="CC"> CC</label>
+                    <label><input type="checkbox" name="docs_seen" value="OC"> OC</label>
+                    <label><input type="checkbox" name="docs_seen" value="Plan Copy"> Plan Copy</label>
+                    <label><input type="checkbox" name="docs_seen" value="Assessment List"> Assessment List</label>
+                    <label><input type="checkbox" name="docs_seen" value="7/12 Extract"> 7/12 Extract</label>
+                    <label><input type="checkbox" name="docs_seen" value="Gift deed"> Gift deed</label>
+                    <label><input type="checkbox" name="docs_seen" value="N.A. Permission"> N.A. Permission</label>
+                    <label><input type="checkbox" name="docs_seen" value="Maha RERA Certificate"> Maha RERA Certificate</label>
+                </div>
+            </div>
+
+            <div class="group-title">Detailed Measurements Table (Measurements)</div>
+            <div class="measurement-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="4">Measurement Set 1</th>
+                            <th colspan="4">Measurement Set 2</th>
+                            <th colspan="4">Measurement Set 3</th>
+                        </tr>
+                        <tr>
+                            <th>Type</th><th>L</th><th>B</th><th>Total</th>
+                            <th>Type</th><th>L</th><th>B</th><th>Total</th>
+                            <th>Type</th><th>L</th><th>B</th><th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hall</td><td><input type="number" name="L_Hall1" oninput="calculateRow(this)"></td><td><input type="number" name="B_Hall1" oninput="calculateRow(this)"></td><td><input type="number" name="T_Hall1" readonly></td>
+                            <td>Pass</td><td><input type="number" name="L_Pass1" oninput="calculateRow(this)"></td><td><input type="number" name="B_Pass1" oninput="calculateRow(this)"></td><td><input type="number" name="T_Pass1" readonly></td>
+                            <td>B/L 1</td><td><input type="number" name="L_BL1" oninput="calculateRow(this)"></td><td><input type="number" name="B_BL1" oninput="calculateRow(this)"></td><td><input type="number" name="T_BL1" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>Hall</td><td><input type="number" name="L_Hall2" oninput="calculateRow(this)"></td><td><input type="number" name="B_Hall2" oninput="calculateRow(this)"></td><td><input type="number" name="T_Hall2" readonly></td>
+                            <td>Pass</td><td><input type="number" name="L_Pass2" oninput="calculateRow(this)"></td><td><input type="number" name="B_Pass2" oninput="calculateRow(this)"></td><td><input type="number" name="T_Pass2" readonly></td>
+                            <td>B/L 2</td><td><input type="number" name="L_BL2" oninput="calculateRow(this)"></td><td><input type="number" name="B_BL2" oninput="calculateRow(this)"></td><td><input type="number" name="T_BL2" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>Hall</td><td><input type="number" name="L_Hall3" oninput="calculateRow(this)"></td><td><input type="number" name="B_Hall3" oninput="calculateRow(this)"></td><td><input type="number" name="T_Hall3" readonly></td>
+                            <td>Pass</td><td><input type="number" name="L_Pass3" oninput="calculateRow(this)"></td><td><input type="number" name="B_Pass3" oninput="calculateRow(this)"></td><td><input type="number" name="T_Pass3" readonly></td>
+                            <td>F/B</td><td><input type="number" name="L_FB1" oninput="calculateRow(this)"></td><td><input type="number" name="B_FB1" oninput="calculateRow(this)"></td><td><input type="number" name="T_FB1" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>Ding</td><td><input type="number" name="L_Ding" oninput="calculateRow(this)"></td><td><input type="number" name="B_Ding" oninput="calculateRow(this)"></td><td><input type="number" name="T_Ding" readonly></td>
+                            <td>Pass</td><td><input type="number" name="L_Pass4" oninput="calculateRow(this)"></td><td><input type="number" name="B_Pass4" oninput="calculateRow(this)"></td><td><input type="number" name="T_Pass4" readonly></td>
+                            <td>F/B</td><td><input type="number" name="L_FB2" oninput="calculateRow(this)"></td><td><input type="number" name="B_FB2" oninput="calculateRow(this)"></td><td><input type="number" name="T_FB2" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>Kit</td><td><input type="number" name="L_Kit1" oninput="calculateRow(this)"></td><td><input type="number" name="B_Kit1" oninput="calculateRow(this)"></td><td><input type="number" name="T_Kit1" readonly></td>
+                            <td>WC 1</td><td><input type="number" name="L_WC1" oninput="calculateRow(this)"></td><td><input type="number" name="B_WC1" oninput="calculateRow(this)"></td><td><input type="number" name="T_WC1" readonly></td>
+                            <td>F/B</td><td><input type="number" name="L_FB3" oninput="calculateRow(this)"></td><td><input type="number" name="B_FB3" oninput="calculateRow(this)"></td><td><input type="number" name="T_FB3" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>Kit</td><td><input type="number" name="L_Kit2" oninput="calculateRow(this)"></td><td><input type="number" name="B_Kit2" oninput="calculateRow(this)"></td><td><input type="number" name="T_Kit2" readonly></td>
+                            <td>WC 2</td><td><input type="number" name="L_WC2" oninput="calculateRow(this)"></td><td><input type="number" name="B_WC2" oninput="calculateRow(this)"></td><td><input type="number" name="T_WC2" readonly></td>
+                            <td>D/B</td><td><input type="number" name="L_DB1" oninput="calculateRow(this)"></td><td><input type="number" name="B_DB1" oninput="calculateRow(this)"></td><td><input type="number" name="T_DB1" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>Bed</td><td><input type="number" name="L_Bed1" oninput="calculateRow(this)"></td><td><input type="number" name="B_Bed1" oninput="calculateRow(this)"></td><td><input type="number" name="T_Bed1" readonly></td>
+                            <td>Bath</td><td><input type="number" name="L_Bath1" oninput="calculateRow(this)"></td><td><input type="number" name="B_Bath1" oninput="calculateRow(this)"></td><td><input type="number" name="T_Bath1" readonly></td>
+                            <td>D/B</td><td><input type="number" name="L_DB2" oninput="calculateRow(this)"></td><td><input type="number" name="B_DB2" oninput="calculateRow(this)"></td><td><input type="number" name="T_DB2" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>Bed</td><td><input type="number" name="L_Bed2" oninput="calculateRow(this)"></td><td><input type="number" name="B_Bed2" oninput="calculateRow(this)"></td><td><input type="number" name="T_Bed2" readonly></td>
+                            <td>Bath</td><td><input type="number" name="L_Bath2" oninput="calculateRow(this)"></td><td><input type="number" name="B_Bath2" oninput="calculateRow(this)"></td><td><input type="number" name="T_Bath2" readonly></td>
+                            <td>Loft</td><td><input type="number" name="L_Loft" oninput="calculateRow(this)"></td><td><input type="number" name="B_Loft" oninput="calculateRow(this)"></td><td><input type="number" name="T_Loft" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>Bed</td><td><input type="number" name="L_Bed3" oninput="calculateRow(this)"></td><td><input type="number" name="B_Bed3" oninput="calculateRow(this)"></td><td><input type="number" name="T_Bed3" readonly></td>
+                            <td>W&B</td><td><input type="number" name="L_WB1" oninput="calculateRow(this)"></td><td><input type="number" name="B_WB1" oninput="calculateRow(this)"></td><td><input type="number" name="T_WB1" readonly></td>
+                            <td>Mezz</td><td><input type="number" name="L_Mezz" oninput="calculateRow(this)"></td><td><input type="number" name="B_Mezz" oninput="calculateRow(this)"></td><td><input type="number" name="T_Mezz" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>Bed</td><td><input type="number" name="L_Bed4" oninput="calculateRow(this)"></td><td><input type="number" name="B_Bed4" oninput="calculateRow(this)"></td><td><input type="number" name="T_Bed4" readonly></td>
+                            <td>W&B</td><td><input type="number" name="L_WB2" oninput="calculateRow(this)"></td><td><input type="number" name="B_WB2" oninput="calculateRow(this)"></td><td><input type="number" name="T_WB2" readonly></td>
+                            <td>Terrac</td><td><input type="number" name="L_Terrac" oninput="calculateRow(this)"></td><td><input type="number" name="B_Terrac" oninput="calculateRow(this)"></td><td><input type="number" name="T_Terrac" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>Bed</td><td><input type="number" name="L_Bed5" oninput="calculateRow(this)"></td><td><input type="number" name="B_Bed5" oninput="calculateRow(this)"></td><td><input type="number" name="T_Bed5" readonly></td>
+                            <td>W&B</td><td><input type="number" name="L_WB3" oninput="calculateRow(this)"></td><td><input type="number" name="B_WB3" oninput="calculateRow(this)"></td><td><input type="number" name="T_WB3" readonly></td>
+                            <td></td><td></td><td></td><td></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="10" style="text-align: right; font-weight: bold;">Grand Total</td>
+                            <td colspan="2"><input type="number" id="grand_total" name="grand_total" readonly style="font-weight: bold;"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <script>
+                // Calculation logic remains the same
+                function calculateRow(inputElement) {
+                    const row = inputElement.closest('tr');
+                    const L_inputs = Array.from(row.querySelectorAll('input[name^="L_"]'));
+                    const B_inputs = Array.from(row.querySelectorAll('input[name^="B_"]'));
+                    const T_inputs = Array.from(row.querySelectorAll('input[name^="T_"]'));
+                    
+                    let index = -1;
+                    if (inputElement.name.startsWith('L_')) {
+                        index = L_inputs.indexOf(inputElement);
+                    } else if (inputElement.name.startsWith('B_')) {
+                        index = B_inputs.indexOf(inputElement);
+                    }
+                    
+                    if (index !== -1) {
+                        const L = parseFloat(L_inputs[index].value) || 0;
+                        const B = parseFloat(B_inputs[index].value) || 0;
+                        
+                        T_inputs[index].value = (L * B).toFixed(2);
+                    }
+                    
+                    calculateGrandTotal();
+                }
+
+                function calculateGrandTotal() {
+                    let total = 0;
+                    document.querySelectorAll('input[name^="T_"]').forEach(input => {
+                        total += parseFloat(input.value) || 0;
+                    });
+                    document.getElementById('grand_total').value = total.toFixed(2);
+                }
+
+                document.querySelectorAll('.measurement-table input[type="number"]').forEach(input => {
+                    if (input.name.startsWith('L_') || input.name.startsWith('B_')) {
+                        input.addEventListener('input', function() {
+                            calculateRow(this);
+                        });
+                    }
+                });
+            </script>
+            
+            <button type="submit" class="button-submit">Submit Form (Generate PDF)</button>
+        </form>
+    </div>
+
+    <script>
+        function generatePDF(event) {
+            // 1. Stop the browser from performing a default form submission (page refresh)
+            event.preventDefault(); 
+
+            // 2. --- PDF GENERATION PLACEHOLDER START ---
+            
+            // In a real application, you would first validate the form data, 
+            // then use html2canvas to capture the "pdf-content" container, 
+            // and finally use jsPDF to save the captured image as a PDF.
+            
+            alert('Form submitted successfully! \n\n(Note: A real-world application would now use JavaScript libraries like html2canvas and jsPDF to capture this form content and generate a downloadable PDF file.)');
+
+            // --- PDF GENERATION PLACEHOLDER END ---
+            
+            // For example, using jsPDF (if libraries were loaded):
+            /*
+            const content = document.getElementById('pdf-content');
+            html2canvas(content).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jspdf.jsPDF('p', 'mm', 'a4'); // 'p' for portrait, 'mm' for units
+                const imgWidth = 210; // A4 width in mm
+                const pageHeight = 295; // A4 height in mm
+                const imgHeight = canvas.height * imgWidth / canvas.width;
+                let heightLeft = imgHeight;
+                
+                let position = 0;
+
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+                
+                pdf.save('Property_Valuation_Report.pdf');
+            });
+            */
+        }
+    </script>
+</body>
+</html>
